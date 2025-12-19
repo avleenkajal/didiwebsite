@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Happy Birthday My Sister</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Poppins", Arial, sans-serif;
+      background: linear-gradient(135deg, #ffe4f7, #ffc1e3, #ff9ad1);
+      color: #4b1f33;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* NEW: ENHANCED FLOATING BACKGROUND - EMOJIS + PHOTOS */
+    .background-floaters {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* IMPROVED FLOATING EMOJIS */
+    .bg-emoji {
+      position: absolute;
+      font-size: 2.2rem;
+      opacity: 0.6;
+      animation: floatEmoji 12s linear infinite;
+      will-change: transform;
+    }
+
+    .bg-emoji.e1 { left: 5%; animation-delay: 0s; }
+    .bg-emoji.e2 { left: 20%; animation-delay: 2s; }
+    .bg-emoji.e3 { left: 35%; animation-delay: 4s; }
+    .bg-emoji.e4 { left: 50%; animation-delay: 1s; }
+    .bg-emoji.e5 { left: 65%; animation-delay: 3s; }
+    .bg-emoji.e6 { left: 80%; animation-delay: 5s; }
+    .bg-emoji.e7 { left: 90%; animation-delay: 6.5s; }
+
+    /* NEW: FLOATING PHOTOS IN BACKGROUND */
+    .bg-photo {
+      position: absolute;
+      width: 85px;
+      height: 85px;
+      border: 3px solid rgba(255,255,255,0.9);
+      border-radius: 16px;
+      object-fit: cover;
+      box-shadow: 0 8px 25px rgba(255,105,180,0.4);
+      animation: floatPhoto 16s linear infinite;
+      opacity: 0.7;
+      will-change: transform;
+    }
+
+    .bg-photo.p1 { left: 10%; animation-delay: 1s; animation-duration: 15s; width: 90px; height: 90px; }
+    .bg-photo.p2 { left: 25%; animation-delay: 3.5s; animation-duration: 17s; width: 75px; height: 75px; }
+    .bg-photo.p3 { left: 42%; animation-delay: 6s; animation-duration: 14s; width: 80px; height: 80px; }
+    .bg-photo.p4 { left: 58%; animation-delay: 2.5s; animation-duration: 18s; width: 70px; height: 70px; }
+
+    /* IMPROVED FLOAT ANIMATIONS */
+    @keyframes floatEmoji {
+      0% { top: 110%; transform: translateX(0) scale(0.9); }
+      50% { transform: translateX(-10px) scale(1.05); }
+      100% { top: -15%; transform: translateX(10px) scale(0.9); opacity: 0; }
+    }
+
+    @keyframes floatPhoto {
+      0% { top: 120%; transform: translateX(0) scale(0.85) rotate(0deg); opacity: 0.7; }
+      25% { transform: translateX(-15px) scale(1.05) rotate(-2deg); }
+      50% { transform: translateX(12px) scale(0.95) rotate(3deg); }
+      75% { transform: translateX(-8px) scale(1.08) rotate(-1deg); }
+      100% { top: -25%; transform: translateX(20px) scale(0.9) rotate(2deg); opacity: 0; }
+    }
+
+    /* ALL YOUR ORIGINAL STYLES - PERFECTLY INTACT */
+    .background-emojis {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    #welcome-screen {
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at top, #ffe9f8, #ff9ad1);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      z-index: 998;
+      text-align: center;
+      color: #4b1f33;
+    }
+
+    #welcome-screen h1 {
+      font-size: 2rem;
+      color: #ff4f9a;
+      margin-bottom: 10px;
+      text-shadow: 0 0 10px rgba(255, 182, 217, 0.9);
+    }
+
+    #welcome-screen p {
+      margin-bottom: 20px;
+      font-size: 1rem;
+    }
+
+    .welcome-btn {
+      padding: 10px 22px;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      font-size: 1rem;
+      font-weight: 600;
+      background: #fff0f8;
+      color: #ff4f9a;
+      box-shadow: 0 6px 14px rgba(255, 105, 180, 0.4);
+      border: 2px solid #ffb9df;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .welcome-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px rgba(255, 105, 180, 0.55);
+    }
+
+    .welcome-kitty {
+      font-size: 2.5rem;
+      margin-bottom: 10px;
+    }
+
+    #hb-overlay {
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at top, #fff0fb, #ff8ec7);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      z-index: 999;
+      overflow: hidden;
+    }
+
+    .hb-text {
+      font-size: 2.3rem;
+      text-align: center;
+      color: #ff2f8a;
+      text-shadow: 0 0 12px rgba(255, 255, 255, 0.9);
+      animation: popText 1.4s ease-out forwards;
+      padding: 0 20px;
+    }
+
+    .hb-sub {
+      margin-top: 8px;
+      font-size: 1.1rem;
+      color: #6f234e;
+      animation: fadeIn 1.5s ease-out forwards;
+    }
+
+    .heart {
+      position: absolute;
+      color: #ff5fa8;
+      font-size: 1.5rem;
+      animation: floatUp 4s linear infinite;
+      opacity: 0.8;
+    }
+
+    .heart:nth-child(1) { left: 10%; animation-delay: 0s; }
+    .heart:nth-child(2) { left: 25%; animation-delay: 0.8s; }
+    .heart:nth-child(3) { left: 40%; animation-delay: 0.4s; }
+    .heart:nth-child(4) { left: 60%; animation-delay: 1.2s; }
+    .heart:nth-child(5) { left: 75%; animation-delay: 0.2s; }
+    .heart:nth-child(6) { left: 90%; animation-delay: 1s; }
+
+    .confetti {
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      opacity: 0.85;
+      animation: confettiFall 3s linear infinite;
+    }
+
+    .confetti.c1 { background: #ffdd59; left: 15%; animation-delay: 0s; }
+    .confetti.c2 { background: #ff6b81; left: 30%; animation-delay: 0.5s; }
+    .confetti.c3 { background: #70a1ff; left: 45%; animation-delay: 1s; }
+    .confetti.c4 { background: #2ed573; left: 60%; animation-delay: 1.5s; }
+    .confetti.c5 { background: #ffa502; left: 75%; animation-delay: 0.3s; }
+    .confetti.c6 { background: #ff4757; left: 90%; animation-delay: 1.2s; }
+
+    @keyframes popText {
+      0% { transform: scale(0.6); opacity: 0; }
+      60% { transform: scale(1.1); opacity: 1; }
+      100% { transform: scale(1); }
+    }
+
+    @keyframes fadeIn {
+      0% { opacity: 0; transform: translateY(10px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes floatUp {
+      0% { bottom: -10%; transform: translateX(0) scale(1); }
+      50% { transform: translateX(-10px) scale(1.1); }
+      100% { bottom: 110%; transform: translateX(10px) scale(0.9); opacity: 0; }
+    }
+
+    @keyframes confettiFall {
+      0% { top: -10%; transform: translateX(0) rotate(0deg); }
+      100% { top: 110%; transform: translateX(15px) rotate(360deg); opacity: 0; }
+    }
+
+    #main-content {
+      width: 100%;
+      display: none;
+      position: relative;
+      z-index: 2;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 900px;
+      background: #fff0f8;
+      border-radius: 24px;
+      box-shadow: 0 10px 30px rgba(255, 105, 180, 0.35);
+      padding: 28px 20px 32px;
+      border: 4px solid #ff9ad1;
+      position: relative;
+      overflow: hidden;
+      margin: 0 auto;
+    }
+
+    .card::before,
+    .card::after {
+      content: "♥";
+      position: absolute;
+      font-size: 40px;
+      color: rgba(255, 170, 204, 0.6);
+    }
+
+    .card::before { top: 10px; left: 18px; }
+    .card::after { bottom: 10px; right: 18px; }
+
+    .header {
+      text-align: center;
+      margin-bottom: 20px;
+      position: relative;
+    }
+
+    .header h1 {
+      font-size: 2.2rem;
+      color: #ff4f9a;
+      text-shadow: 0 0 8px rgba(255, 182, 217, 0.9);
+      margin-bottom: 6px;
+    }
+
+    .header h2 {
+      font-size: 1.1rem;
+      color: #b23f73;
+      letter-spacing: 1px;
+    }
+
+    .kitty-badge {
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      background: #ffeaf5;
+      border: 3px dashed #ff9ad1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 12px auto 4px;
+      position: relative;
+    }
+
+    .kitty-face {
+      width: 70px;
+      height: 50px;
+      border-radius: 40px;
+      background: #ffffff;
+      border: 3px solid #333;
+      position: relative;
+    }
+
+    .kitty-ear {
+      width: 18px;
+      height: 18px;
+      background: #ffffff;
+      border: 3px solid #333;
+      position: absolute;
+      top: -10px;
+    }
+
+    .kitty-ear.left {
+      left: 4px;
+      transform: rotate(-12deg);
+      border-bottom: none;
+      border-right: none;
+    }
+
+    .kitty-ear.right {
+      right: 4px;
+      transform: rotate(12deg);
+      border-bottom: none;
+      border-left: none;
+    }
+
+    .kitty-eye {
+      width: 6px;
+      height: 8px;
+      border-radius: 50%;
+      background: #333;
+      position: absolute;
+      top: 18px;
+    }
+
+    .kitty-eye.left { left: 18px; }
+    .kitty-eye.right { right: 18px; }
+
+    .kitty-nose {
+      width: 8px;
+      height: 6px;
+      border-radius: 50%;
+      background: #ffb347;
+      position: absolute;
+      top: 25px;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    .kitty-whisker {
+      width: 16px;
+      height: 2px;
+      background: #333;
+      position: absolute;
+      top: 26px;
+    }
+
+    .kitty-whisker.l1 { left: 6px; transform: rotate(8deg); }
+    .kitty-whisker.l2 { left: 6px; top: 30px; transform: rotate(-5deg); }
+    .kitty-whisker.r1 { right: 6px; transform: rotate(-8deg); }
+    .kitty-whisker.r2 { right: 6px; top: 30px; transform: rotate(5deg); }
+
+    .kitty-bow {
+      width: 28px;
+      height: 20px;
+      position: absolute;
+      top: -6px;
+      right: -2px;
+    }
+
+    .kitty-bow-circle {
+      width: 10px;
+      height: 10px;
+      background: #ff4f9a;
+      border-radius: 50%;
+      position: absolute;
+      top: 5px;
+      left: 9px;
+    }
+
+    .kitty-bow-left,
+    .kitty-bow-right {
+      width: 16px;
+      height: 14px;
+      background: #ff7ab8;
+      border-radius: 60% 40% 40% 60%;
+      position: absolute;
+      top: 3px;
+    }
+
+    .kitty-bow-left {
+      left: 0;
+      transform: rotate(-10deg);
+    }
+
+    .kitty-bow-right {
+      right: 0;
+      border-radius: 40% 60% 60% 40%;
+      transform: rotate(10deg);
+    }
+
+    .section-title {
+      font-size: 1.3rem;
+      color: #ff4f9a;
+      margin: 20px 0 10px;
+      text-align: center;
+      position: relative;
+    }
+
+    .section-title::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: -6px;
+      width: 60px;
+      height: 3px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #ff9ad1, #ffcaf0);
+    }
+
+    .long-message {
+      background: #ffeaf7;
+      border-radius: 18px;
+      padding: 16px 18px;
+      border: 2px dashed #ff9ad1;
+      line-height: 1.6;
+      font-size: 0.98rem;
+      margin-top: 10px;
+      white-space: pre-line;
+    }
+
+    .long-message span.heart {
+      color: #ff4f9a;
+    }
+
+    .photo-gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 14px;
+      margin-top: 10px;
+    }
+
+    .photo-card {
+      background: #ffffff;
+      border-radius: 16px;
+      border: 2px solid #ffd0ea;
+      padding: 8px;
+      box-shadow: 0 4px 12px rgba(255, 170, 204, 0.4);
+      text-align: center;
+    }
+
+    .photo-card img {
+      width: 100%;
+      height: auto;
+      border-radius: 12px;
+      object-fit: cover;
+    }
+
+    .photo-caption {
+      margin-top: 6px;
+      font-size: 0.9rem;
+      color: #5c2d46;
+      font-weight: 500;
+    }
+
+    .footer-note {
+      text-align: center;
+      margin-top: 22px;
+      font-size: 0.9rem;
+      color: #b23f73;
+    }
+
+    .footer-note span {
+      color: #ff4f9a;
+      font-weight: 600;
+    }
+
+    @media (min-width: 700px) {
+      .card {
+        padding: 32px 36px 34px;
+      }
+      .header h1 {
+        font-size: 2.6rem;
+      }
+      .long-message {
+        font-size: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NEW ENHANCED FLOATING LAYER -->
+  <div class="background-floaters">
+    <!-- ORIGINAL EMOJIS -->
+    <div class="bg-emoji e1">🎂</div>
+    <div class="bg-emoji e2">🎉</div>
+    <div class="bg-emoji e3">🎀</div>
+    <div class="bg-emoji e4">🎈</div>
+    <div class="bg-emoji e5">🧸</div>
+    <div class="bg-emoji e6">🍰</div>
+    <div class="bg-emoji e7">💝</div>
+
+    <!-- FLOATING PHOTOS (use your memory1.png etc.) -->
+    <img class="bg-photo p1" src="memory1.png" alt="Floating memory">
+    <img class="bg-photo p2" src="memory2.png" alt="Floating memory">
+    <img class="bg-photo p3" src="memory3.png" alt="Floating memory">
+    <img class="bg-photo p4" src="memory4.png" alt="Floating memory">
+  </div>
+
+  <!-- YOUR ORIGINAL WELCOME SCREEN -->
+  <div id="welcome-screen">
+    <div class="welcome-kitty">🎀</div>
+    <h1>Click to Open Your Surprise</h1>
+    <p>There is a special Surprise just for you, didi. 💗</p>
+    <button class="welcome-btn" onclick="startBirthday()">Click here</button>
+  </div>
+
+  <!-- YOUR ORIGINAL HAPPY BIRTHDAY OVERLAY -->
+  <div id="hb-overlay">
+    <div class="heart">💖</div>
+    <div class="heart">💗</div>
+    <div class="heart">💓</div>
+    <div class="heart">💞</div>
+    <div class="heart">💕</div>
+    <div class="heart">💝</div>
+    <div class="confetti c1"></div>
+    <div class="confetti c2"></div>
+    <div class="confetti c3"></div>
+    <div class="confetti c4"></div>
+    <div class="confetti c5"></div>
+    <div class="confetti c6"></div>
+    <div class="hb-text">Happy Birthday Didi 🎂💗</div>
+    <div class="hb-sub">From your little one, with lots of love </div>
+  </div>
+
+  <!-- YOUR ORIGINAL MAIN CONTENT WITH FULL MESSAGE -->
+  <div id="main-content">
+    <div class="card">
+      <div class="header">
+        <div class="kitty-badge">
+          <div class="kitty-face">
+            <div class="kitty-ear left"></div>
+            <div class="kitty-ear right"></div>
+            <div class="kitty-eye left"></div>
+            <div class="kitty-eye right"></div>
+            <div class="kitty-nose"></div>
+            <div class="kitty-whisker l1"></div>
+            <div class="kitty-whisker l2"></div>
+            <div class="kitty-whisker r1"></div>
+            <div class="kitty-whisker r2"></div>
+            <div class="kitty-bow">
+              <div class="kitty-bow-left"></div>
+              <div class="kitty-bow-right"></div>
+              <div class="kitty-bow-circle"></div>
+            </div>
+          </div>
+        </div>
+        <h1>Happy Birthday, Didi</h1>
+        <h2>To the cutest, funniest, and most precious sister ever</h2>
+      </div>
+
+      <h3 class="section-title">My Message To You</h3>
+      <div class="long-message">
+Happiest birthday, didi.
+It is hard to explain in words how much I love you, and I know sometimes you do not even believe it, but for me, life without you is nothing.
+Not because you support me financially, but because you hold me emotionally and with your whole heart.
+Your love feels even more than a mother's love, because of you I never truly felt that there was something missing in my life.
+You filled that empty space, and even more than needed.
+
+We never really got the chance to spend a lot of time together, that is why we have so many differences, but still we love each other more than anything.
+You were the first person in my life who made me feel truly "seen", who made me feel that I mattered in your eyes.
+Since childhood, you were the only one who never blamed me for mom's death, and I still do not know what kind of connection we have, but it is more than just sisters.
+
+It hurts that in this life we could not be those typical sisters who crack jokes with their parents, talk about boys, and have late-night fun together.
+Maybe in the future we will create some of those moments, but the crucial years we missed can never come back.
+Even then, I know you more than you think, just like you know me better than I know myself, and I always want the best for you.
+
+I wish you never had to carry so much burden.
+I wish you never had to pay so much money.
+I wish you never had to take the responsibility of two kids on your shoulders when you yourself were just a child with dreams.
+I know I disappoint you many times, and I know I do not always give my best and I can be selfish, but I can never repay you for everything you have done for me.
+
+Other than all this, you are simply the best sister.
+I love you more than the most, and thank you for always understanding me in every situation.
+I just wish you get all the happiness in this world.
+Baki arsh paji te tusi hamesha khush rahoo.
+Happiest birthday, pyaari didi.
+I love youuu.
+        <br /><br />
+        <span class="heart">❤ Your sibling</span>
+      </div>
+
+      <h3 class="section-title">Our Cute Memories</h3>
+      <div class="photo-gallery">
+        <div class="photo-card">
+          <img src="memory1.png" alt="Childhood photo with my sister" />
+          <div class="photo-caption">🎀🎀🎀🎀🎀</div>
+        </div>
+        <div class="photo-card">
+          <img src="memory2.png" alt="Festival photo with my sister" />
+          <div class="photo-caption">🎀🎀🎀🎀🎀</div>
+        </div>
+        <div class="photo-card">
+          <img src="memory3.png" alt="Random fun photo with my sister" />
+          <div class="photo-caption">🎀🎀🎀🎀🎀</div>
+        </div>
+        <div class="photo-card">
+          <img src="memory4.png" alt="Birthday photo with my sister" />
+          <div class="photo-caption">🎀🎀🎀🎀🎀</div>
+        </div>
+      </div>
+
+      <div class="footer-note">
+        When you clicked, the whole screen shouted: <span>Happy Birthday, Didi!</span> 💗
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function startBirthday() {
+      document.getElementById("welcome-screen").style.display = "none";
+      const overlay = document.getElementById("hb-overlay");
+      overlay.style.display = "flex";
+
+      setTimeout(function () {
+        overlay.style.display = "none";
+        document.getElementById("main-content").style.display = "block";
+      }, 3000);
+    }
+  </script>
+</body>
+</html>
